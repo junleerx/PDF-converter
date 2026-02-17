@@ -1,133 +1,125 @@
-===============================================
-PDF 문제집 → 워드 변환 프로그램 사용 가이드
-===============================================
+# 📄 PDF to Word 변환기 (경량화 버전)
 
-■ 프로그램 소개
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-스캔한 이미지 PDF 파일을 OCR(광학 문자 인식)로 읽어서
-워드 문서(.docx)로 변환하는 Python 스크립트입니다.
+스캔된 PDF 문제집을 OCR(광학 문자 인식)로 읽어서 워드 문서로 변환하는 웹 애플리케이션입니다.
 
-✓ 한국어/영어 텍스트 인식
-✓ 스캔된 이미지에서 텍스트 추출
-✓ 자동으로 워드 문서 생성
+**Streamlit Cloud 무료 티어 최적화 버전** - Tesseract OCR 사용
 
+## ✨ 주요 기능
 
-■ 설치 방법
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- 📸 **스캔된 이미지 인식**: 사진으로 찍거나 스캔한 PDF도 텍스트로 변환
+- 🌏 **한국어/영어 지원**: 한국어와 영어 동시 인식
+- 🎨 **직관적인 UI**: 드래그 앤 드롭으로 간편한 파일 업로드
+- 📊 **실시간 진행률**: 변환 상태를 실시간으로 확인
+- 💾 **간편한 다운로드**: 클릭 한 번으로 워드 문서 저장
+- ⚡ **경량화**: 메모리 효율적으로 작동 (무료 호스팅 최적화)
 
-1단계: Python 설치 확인
-   - Python 3.7 이상 필요
-   - 확인: 명령 프롬프트나 터미널에서 "python --version" 입력
+## 🚀 사용 방법
 
-2단계: 필요한 라이브러리 설치
-   명령 프롬프트(Windows) 또는 터미널(Mac/Linux)에서 다음 명령어 실행:
+1. PDF 파일을 업로드하세요 (최대 20페이지)
+2. 왼쪽 사이드바에서 인식할 언어를 선택하세요
+3. "변환 시작" 버튼을 클릭하세요
+4. 완료되면 워드 문서를 다운로드하세요!
 
-   pip install pdf2image easyocr python-docx pillow
+## 🛠️ 기술 스택
 
-3단계: Poppler 설치 (PDF 처리에 필요)
+- **Frontend**: Streamlit
+- **OCR**: Tesseract OCR (pytesseract)
+- **PDF 처리**: pdf2image, Poppler
+- **문서 생성**: python-docx
+- **이미지 처리**: OpenCV, Pillow
 
-   [Windows]
-   1. https://github.com/oschwartz10612/poppler-windows/releases/ 접속
-   2. 최신 버전의 "poppler-xx.xx.x_x64.zip" 다운로드
-   3. 압축 해제 (예: C:\poppler)
-   4. 환경 변수 PATH에 bin 폴더 추가 (예: C:\poppler\Library\bin)
-      - 또는 스크립트 실행 시 poppler_path 지정
+## ⚙️ 로컬 실행
 
-   [Mac]
-   터미널에서: brew install poppler
+### 필수 요구사항
 
-   [Linux (Ubuntu/Debian)]
-   터미널에서: sudo apt-get install poppler-utils
+- Python 3.7 이상
+- Poppler (PDF 처리 라이브러리)
+- Tesseract OCR
 
-   [Linux (Fedora/CentOS)]
-   터미널에서: sudo yum install poppler-utils
+### 설치 방법
 
+1. 저장소 클론
+```bash
+git clone https://github.com/your-username/pdf-to-word-converter.git
+cd pdf-to-word-converter
+```
 
-■ 사용 방법
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. 의존성 설치
+```bash
+pip install -r requirements.txt
+```
 
-기본 사용법:
-   python pdf_to_word_ocr.py 문제집.pdf
+3. 시스템 패키지 설치
 
-   → 같은 폴더에 "문제집.docx"가 생성됩니다.
+**Poppler 설치:**
+- **Windows**: [Poppler for Windows](https://github.com/oschwartz10612/poppler-windows/releases/)
+- **Mac**: `brew install poppler`
+- **Linux**: `sudo apt-get install poppler-utils`
 
+**Tesseract OCR 설치:**
+- **Windows**: [Tesseract Installer](https://github.com/UB-Mannheim/tesseract/wiki)
+- **Mac**: `brew install tesseract tesseract-lang`
+- **Linux**: `sudo apt-get install tesseract-ocr tesseract-ocr-kor tesseract-ocr-eng`
 
-고급 옵션:
+4. 앱 실행
+```bash
+streamlit run web_app.py
+```
 
-1) 출력 파일명 지정:
-   python pdf_to_word_ocr.py 문제집.pdf --output 결과.docx
+5. 브라우저에서 `http://localhost:8501` 접속
 
-2) 언어 설정 (한국어만):
-   python pdf_to_word_ocr.py 문제집.pdf --lang ko
+## 📝 주의사항
 
-3) 원본 이미지도 포함:
-   python pdf_to_word_ocr.py 문제집.pdf --with-images
+### 무료 배포 버전 제한사항
 
-4) 여러 옵션 조합:
-   python pdf_to_word_ocr.py 문제집.pdf --output 결과.docx --lang ko --with-images
+- 최대 20페이지까지 처리 가능
+- 페이지당 처리 시간: 약 10~30초
+- OCR 인식률은 원본 이미지 품질에 따라 다름
+- 수식이나 복잡한 기호는 정확하게 인식되지 않을 수 있음
 
+### 권장사항
 
-■ Windows에서 Poppler 경로 지정이 필요한 경우
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-환경 변수 설정이 어려운 경우, 스크립트 19번째 줄 근처에서
-convert_from_path 함수에 poppler_path 매개변수를 추가하세요:
+- 고화질 스캔 사용 (200 DPI 이상)
+- 선명하고 기울어지지 않은 이미지
+- 적절한 조명 아래에서 촬영
 
-수정 전:
-   images = convert_from_path(pdf_path, dpi=300)
+## 🌐 온라인 배포
 
-수정 후:
-   images = convert_from_path(pdf_path, dpi=300,
-                             poppler_path=r'C:\poppler\Library\bin')
+이 앱은 Streamlit Community Cloud에 무료로 배포할 수 있습니다.
 
+**배포 파일:**
+- `web_app.py` - 메인 애플리케이션
+- `requirements.txt` - Python 패키지 목록
+- `packages.txt` - 시스템 패키지 목록 (Tesseract, Poppler)
 
-■ 주의사항
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+자세한 배포 방법은 [배포_가이드.txt](배포_가이드.txt)를 참고하세요.
 
-• 첫 실행 시 언어 모델을 자동으로 다운로드하므로 시간이 걸립니다
-  (약 100~200MB, 한 번만 다운로드됨)
+## 🔄 EasyOCR vs Tesseract
 
-• OCR 인식률은 원본 이미지의 품질에 따라 다릅니다
-  - 선명한 이미지: 높은 인식률
-  - 흐리거나 기울어진 이미지: 낮은 인식률
+| 특징 | EasyOCR | Tesseract |
+|------|---------|-----------|
+| 인식률 | 높음 | 중간 |
+| 속도 | 느림 | 빠름 |
+| 메모리 | 많음 (1GB+) | 적음 (~100MB) |
+| 무료 배포 | ❌ 메모리 부족 | ✅ 가능 |
+| 로컬 실행 | ✅ 추천 | ✅ 가능 |
 
-• 처리 시간은 페이지 수와 컴퓨터 성능에 따라 다릅니다
-  (페이지당 약 10~30초)
+**이 버전은 Tesseract를 사용**하여 Streamlit Cloud 무료 티어에서 안정적으로 작동합니다.
 
-• 수식이나 특수 기호는 정확하게 인식되지 않을 수 있습니다
+로컬 환경에서 더 높은 인식률을 원하신다면, 원본 EasyOCR 버전을 사용하세요.
 
+## 📄 라이선스
 
-■ 문제 해결
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+이 프로젝트는 자유롭게 사용 및 수정 가능합니다.
 
-Q: "ModuleNotFoundError" 오류가 발생해요
-A: pip install 명령어로 라이브러리를 다시 설치하세요
+## 🤝 기여
 
-Q: "Poppler not found" 오류가 발생해요
-A: Poppler 설치 확인 후 PATH 설정을 확인하세요
+버그 리포트, 기능 제안, Pull Request를 환영합니다!
 
-Q: 한글이 깨져서 나와요
-A: --lang ko 옵션을 사용하세요
-   첫 실행 시 한글 모델 다운로드가 필요합니다
+## 📧 문의
 
-Q: OCR 인식이 정확하지 않아요
-A: PDF의 해상도를 높이거나, 원본 이미지를 전처리해보세요
-   스크립트에서 dpi=300을 dpi=600으로 변경하면 품질이 향상됩니다
+문제가 발생하면 Issue를 등록해주세요.
 
-Q: 너무 느려요
-A: GPU가 있다면 스크립트에서 gpu=False를 gpu=True로 변경하세요
-   (CUDA 설치 필요)
+---
 
-
-■ 지원 언어
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-ko (한국어), en (영어), ja (일본어), zh (중국어),
-fr (프랑스어), de (독일어), es (스페인어) 등
-
-전체 지원 언어 목록:
-https://www.jaided.ai/easyocr/
-
-
-■ 라이선스 및 문의
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-이 스크립트는 자유롭게 사용 및 수정 가능합니다.
-문제가 발생하면 오류 메시지와 함께 문의하세요.
+Made with ❤️ using Streamlit and Tesseract OCR
