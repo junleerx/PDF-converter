@@ -39,8 +39,8 @@ if 'processing' not in st.session_state:
     st.session_state.processing = False
 
 
-def convert_pdf_to_images(pdf_file, dpi=200):
-    """PDF를 이미지로 변환 (메모리 절약을 위해 200 DPI)"""
+def convert_pdf_to_images(pdf_file, dpi=300):
+    """PDF를 이미지로 변환 (로컬 버전은 고화질 300 DPI)"""
     with tempfile.NamedTemporaryFile(delete=False, suffix='.pdf') as tmp_file:
         tmp_file.write(pdf_file.read())
         tmp_path = tmp_file.name
